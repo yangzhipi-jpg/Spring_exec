@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="bookDao" class="com.nyx.dao.impl.BookDaoImpl"/>
+    <bean id="userDao" class="com.nyx.dao.impl.UserDaoImpl">
+        <constructor-arg name="connectionDriver" value="sql server 2019"/>
+        <constructor-arg name="number" value="100"/>
+    </bean>
+
+    <bean id="bookService" class="com.nyx.service.impl.BookServiceImpl">
+        <constructor-arg name="bookDao" ref="bookDao"/>
+        <constructor-arg name="userDao" ref="userDao"/>
+    </bean>
+</beans>
